@@ -3,7 +3,7 @@ import re
 
 _NUM = re.compile(r"^\s*(\d+)[\.\)]\s*")
 _TIME = re.compile(r"^\s*\[\s*\d+:\d{1,2}(?:[\.:]\d+)?\s*-\s*\d+:\d{1,2}(?:[\.:]\d+)?\s*\]\s*")
-# tên file dạng M1001-0_0_0-0_6_14 (phút_giây_phầntrămgiây)
+# tên file dạng M1002-0_0_6-0_0_14 (giờ_phút_giây, giây làm tròn xuống)
 _NAME_TIME = re.compile(r"-(\d+)_(\d+)_(\d+)-(\d+)_(\d+)_(\d+)$")
 
 
@@ -15,11 +15,11 @@ def parse_line(line):
 
 
 def duration_from_name(stem):
-    """'M1001-0_0_0-0_6_14' -> 6.14 (giây). Không đọc được thì trả về None."""
+    """'M1002-0_0_6-0_0_14' -> 8.0 (giây). Không đọc được thì trả về None."""
     m = _NAME_TIME.search(stem)
     if not m:
         return None
     a = [int(x) for x in m.groups()]
-    start = a[0] * 60 + a[1] + a[2] / 100
-    end = a[3] * 60 + a[4] + a[5] / 100
+    start = a[0] * 3600 + a[1] * 60 + a[2]
+    end = a[3] * 3600 + a[4] * 60 + a[5]
     return end - start if end > start else None

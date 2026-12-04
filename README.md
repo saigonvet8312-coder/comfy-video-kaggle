@@ -17,8 +17,8 @@ Biến ảnh thành video ngắn bằng **Wan 2.2 5B** (qua ComfyUI), chạy ho�
 Bấm **Save Version > Save & Run All (Commit)**. Kaggle chạy notebook trong nền (tối đa 12 giờ), xong thì vào tab **Output** của phiên bản đó để tải video. Cần bật Internet và GPU trong Settings.
 
 ## Tên file và độ dài clip
-- Video lấy đúng tên ảnh: `M1001-0_0_0-0_6_14.png` thành `M1001-0_0_0-0_6_14.mp4`.
-- Nếu tên ảnh có mốc thời gian dạng `-0_0_0-0_6_14` (phút_giây_phầntrăm), độ dài clip lấy theo mốc đó nhưng không quá `clip_seconds` và không dưới 2 giây.
+- Video lấy đúng tên ảnh: `M1002-0_0_6-0_0_14.png` thành `M1002-0_0_6-0_0_14.mp4`.
+- Nếu tên ảnh có mốc thời gian dạng `-0_0_6-0_0_14` (giờ_phút_giây), độ dài clip lấy theo mốc đó (ví dụ 8 giây) nhưng không quá `clip_seconds` và không dưới 2 giây.
 - Clip AI chỉ dài vài giây; muốn kéo dài hơn mốc thì dùng ffmpeg làm chậm hoặc lặp clip.
 
 ## Lưu ý
