@@ -16,10 +16,14 @@ Biến ảnh thành video ngắn bằng **Wan 2.2 5B** (qua ComfyUI), chạy ho�
 ## Chạy nền, không cần giữ trình duyệt
 Bấm **Save Version > Save & Run All (Commit)**. Kaggle chạy notebook trong nền (tối đa 12 giờ), xong thì vào tab **Output** của phiên bản đó để tải video. Cần bật Internet và GPU trong Settings.
 
-## Tên file và độ dài clip
-- Video lấy đúng tên ảnh: `M1002-0_0_6-0_0_14.png` thành `M1002-0_0_6-0_0_14.mp4`.
-- Nếu tên ảnh có mốc thời gian dạng `-0_0_6-0_0_14` (giờ_phút_giây), độ dài clip lấy theo mốc đó (ví dụ 8 giây) nhưng không quá `clip_seconds` và không dưới 2 giây.
-- Clip AI chỉ dài vài giây; muốn kéo dài hơn mốc thì dùng ffmpeg làm chậm hoặc lặp clip.
+## Kịch bản JSON (độ dài đúng theo từng cảnh)
+Thêm file kịch bản (ví dụ `M1.json`) vào cùng dataset với ảnh. Mỗi cảnh cần các trường `image`, `start`, `end`, `prompt` (tùy chọn `effect`).
+- Thời lượng mỗi cảnh = từ lúc cảnh bắt đầu đến lúc cảnh kế bắt đầu (không để lệch tiếng dần). Cảnh cuối lấy `end - start`.
+- AI chỉ tạo được vài giây mỗi lần, nên cảnh dài được nối nhiều đoạn: đoạn sau bắt đầu từ khung cuối đoạn trước, rồi cắt đúng số khung.
+- Trường `effect` chỉ được dùng như gợi ý chuyển động máy quay trong prompt (zoom_in, pan_right...), không chạy ffmpeg.
+- Video lấy đúng tên ảnh (`M1002-0_0_6-0_0_14.png` thành `M1002-0_0_6-0_0_14.mp4`). Danh sách và thời lượng ghi trong `manifest.json`.
+- Không có JSON thì code quay về cách cũ: mỗi ảnh một clip `clip_seconds` giây (đọc mốc trong tên file dạng giờ_phút_giây).
+- Cảnh dài tốn nhiều GPU (khoảng 3,6 giây GPU cho mỗi khung hình ở chất lượng chuẩn). Dùng `max_scene_seconds` để giới hạn.
 
 ## Lưu ý
 - Quota GPU miễn phí của Kaggle tính theo thời gian máy bật, kể cả khi để rảnh.
